@@ -68,7 +68,13 @@ There are 6 sensors producing data. Ultimately the data will be pushed to a DB a
 
 
 ### Data Sending And Data Throughput
+Resolution of each sensor will be between 3 seconds to 60 seconds i.e. (between 20 to 1 time per minute). This gives a maximum of 2.4 kbytes per hour and a minimum of 120 bytes per hour per sensors using 2 bytes per attribute. 
+For on/off detection we have a maximum of 1.2kbytes (assuming the DB stores the minimum of 1 byte per entry) and 20 bytes.
+For 1 pod we can expect to see ((4x2.4k) + (2x1.2k)) = **3.6kbytes per hour**.
 
+####Total Throughput For 100 Pods Per Day
+For a system where 100 pods are distributed over a building we can expect to see 0.36Mbytes / hour. Or 8.64Mbytes / day.
+The system will store 1 year of data before resetting. So a DB of approximately **300Mb to 500Mb** will be expected over the year for 100 pods.
 
 ### Augmented Reality
 
