@@ -23,3 +23,5 @@ Each meeting room and area will have a sensor deployed that will measure:
 
 The sensors will allow configuration via a mobile device. Data will be sent to an IoT Gateway - which is using the [Mozilla IoT Gateway](https://iot.mozilla.org/gateway/). The data will be stored in a DB and a data pipeline will be used to pull data and processed by the AI team.
 
+### High Level Design
+The WiKi contains a [HLD of the project](https://github.com/SRUK-IoT-Meetup/projects/wiki/High-Level-Design). It's accessible from the right panel menu too.
