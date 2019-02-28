@@ -32,10 +32,13 @@ For the first prototype a range of OS sensors have been tested with a Raspberry 
 
 
 ### Raspberry Pi
+The Raspberry Pi Zero (W) provides the most usable and flexible system to prototype on. This board has already been used for most of the demos by the team during 2018. This will probably be the board first prototype'd with. This platform is capable of running C, C++, Python and JavaScript applications.
 
 ### ESP Espressif
+Espressif, a Chinese manufacturer is among the cheapest of the microcontrollers on offer. The ESP32 board seems to be the main board favoured by the team. On this platform python and C are supported
 
 ### MicroPython
+Micropython produce their own boards and a bare metal implementation version of python on the boards. At the time of writing this company are about to launch the pyboard-d which will provide a python platform containing WiFi and Bluetooth.
 
 ### Espruino
 
@@ -84,4 +87,23 @@ The system will store 1 year of data before resetting. So a DB of approximately 
 
 ### Alerting
 
-### Data Format
+### Data Format & Protocols
+For the prototype work the WoT standard will be used to define all sensor related data. This is a simple json format used to define a ‘thing’. In this way sensors will become active and register automatically with a gateway. The sensor pod will define the sensor data. The gateway will receive and display this data.
+Work will be required to ensure this data is saved on a DB for the WoT Mozilla Gateway.
+An example of a WoT description taken from Mozilla's portal for a simple on/off switch would look something like:
+
+Example 1: A simple Thing Description
+{
+  "name":"On/Off Switch",
+  "description": "A web connected switch",
+  "properties": {
+    "on": {
+      "title": "On/Off",
+      "type": "boolean",
+      "description": "Whether the lamp is turned on",
+      "links": [{"href": "/things/lamp/properties/on"}]
+    }
+  }
+}
+
+
