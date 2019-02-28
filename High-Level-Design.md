@@ -75,7 +75,7 @@ Resolution of each sensor will be between 3 seconds to 60 seconds i.e. (between 
 For on/off detection we have a maximum of 1.2kbytes (assuming the DB stores the minimum of 1 byte per entry) and 20 bytes.
 For 1 pod we can expect to see ((4x2.4k) + (2x1.2k)) = **3.6kbytes per hour**.
 
-###Total Throughput For 100 Pods Per Day
+### Total Throughput For 100 Pods Per Day
 For a system where 100 pods are distributed over a building we can expect to see 0.36Mbytes / hour. Or 8.64Mbytes / day.
 The system will store 1 year of data before resetting. So a DB of approximately **300Mb to 500Mb** will be expected over the year for 100 pods.
 
