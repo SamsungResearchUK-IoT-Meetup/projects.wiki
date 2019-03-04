@@ -33,12 +33,15 @@ For the first prototype a range of OS sensors have been tested with a Raspberry 
 
 ### Raspberry Pi
 ![Rapi Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/rapi.png)
+
 The Raspberry Pi Zero (W) provides the most usable and flexible system to prototype on. This board has already been used for most of the demos by the team during 2018. This will probably be the board first prototype'd with. This platform is capable of running C, C++, Python and JavaScript applications.
 
 ### ESP Espressif
+![Espressif Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/espressif.png)
 Espressif, a Chinese manufacturer is among the cheapest of the microcontrollers on offer. The ESP32 board seems to be the main board favoured by the team. On this platform python and C are supported
 
 ### MicroPython
+![MicroPython Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/micropython.png)
 Micropython produce their own boards and a bare metal implementation version of python on the boards. At the time of writing this company are about to launch the pyboard-d which will provide a python platform containing WiFi and Bluetooth.
 
 ### Espruino
