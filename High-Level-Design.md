@@ -46,11 +46,11 @@ Espressif, a Chinese manufacturer is among the cheapest of the microcontrollers 
 Micropython produce their own boards and a bare metal implementation version of python on the boards. At the time of writing this company are about to launch the pyboard-d which will provide a python platform containing WiFi and Bluetooth.
 
 ### Espruino
-![Espruino Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/espruino.png)
+![Espruino Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/espruino.jpeg)
 Since ARTIK is to be discontinued by Samsung the team have favored working with the Espruino board. The Espruino WiFi board has an ARM Cortex M4 processor and uses the ESP8266 WiFi module for networking. This board has a browser based IDE making it a good choice to prototype with.
 
 ## DataBase
-The database to be used for this PoC is sqllite which is already part of the Mozilla IoT stack. The Database is dimensioned to hold 1 year worth of data. Approx 300MB to 500Mb of data provided in 'Data Throughput' section.
+The database to be used for this PoC is [SQLite](https://www.sqlite.org/index.html) which is already part of the Mozilla IoT stack. The Database is dimensioned to hold 1 year worth of data. Approx 300MB to 500Mb of data provided in 'Data Throughput' section.
  
 ## Services
 **TODO - Services that will be running**
