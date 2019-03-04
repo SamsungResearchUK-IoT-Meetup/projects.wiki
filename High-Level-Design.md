@@ -38,7 +38,7 @@ The Raspberry Pi Zero (W) provides the most usable and flexible system to protot
 
 ### ESP Espressif
 ![Espressif Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/espressif.png)
-Espressif, a Chinese manufacturer is among the cheapest of the microcontrollers on offer. The ESP32 board seems to be the main board favoured by the team. On this platform python and C are supported
+Espressif, a Chinese manufacturer is among the cheapest of the microcontrollers on offer. The ESP32 board seems to be the main board favored by the team. On this platform python and C are supported
 
 ### MicroPython
 <img src="https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/micropython.png" alt="MicroPython" width="200"/>
@@ -46,19 +46,23 @@ Espressif, a Chinese manufacturer is among the cheapest of the microcontrollers 
 Micropython produce their own boards and a bare metal implementation version of python on the boards. At the time of writing this company are about to launch the pyboard-d which will provide a python platform containing WiFi and Bluetooth.
 
 ### Espruino
-
+![Espruino Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/espruino.png)
+Since ARTIK is to be discontinued by Samsung the team have favored working with the Espruino board. The Espruino WiFi board has an ARM Cortex M4 processor and uses the ESP8266 WiFi module for networking. This board has a browser based IDE making it a good choice to prototype with.
 
 ## DataBase
-
+The database to be used for this PoC is sqllite which is already part of the Mozilla IoT stack. The Database is dimensioned to hold 1 year worth of data. Approx 300MB to 500Mb of data provided in 'Data Throughput' section.
+ 
 ## Services
+**TODO - Services that will be running**
 
 ### Configuration
-The device will be configured via a mobile device using a BLE interface. TODO - Details of how this works
+The device will be configured via a mobile device using a BLE interface. 
+**TODO - Details of how this works**
 For configuration the team are taking the Samsung Bluetooth WiFi Manager as a base. This is a Progressive Web Application (PWA) and will be part of the thingsdemo.samsunginter.net portal. Code for this is [detailed here](https://github.com/SamsungInternet/SamsungBluetoothWiFiManager).
 
 
 ### Onboarding
-TODO - Details of how this works
+**TODO - Details of how this works**
 
 ### Data Acquisition
 Since this may be a design that gets used for other projects, bigger building and even a basis for massive sensor farms in the future the team opted for simple protocols, but attempt to make the data contained within as conservative as possible.
@@ -87,16 +91,20 @@ The system will store 1 year of data before resetting. So a DB of approximately 
 ### Augmented Reality
 
 ## Features
+**TODO - Define the features or link to the use cases for this design.**
 
 ### Sleep Function
+**TODO - Define a function that will make the sensor go into a sleep mode. This could be a low power mode for certain conditions.**
 
 ### Alerting
+**TODO - Define how alerting will work. This should discuss how someone would set an alert on a sensor, say 'temp' which could be above or below a max, min. And what it should do. **
 
 ### Data Format & Protocols
 For the prototype work the WoT standard will be used to define all sensor related data. This is a simple json format used to define a ‘thing’. In this way sensors will become active and register automatically with a gateway. The sensor pod will define the sensor data. The gateway will receive and display this data.
 Work will be required to ensure this data is saved on a DB for the WoT Mozilla Gateway.
 An example of a WoT description taken from Mozilla's portal for a simple on/off switch would look something like:
 
+```
 Example 1: A simple Thing Description
 {
   "name":"On/Off Switch",
@@ -110,5 +118,5 @@ Example 1: A simple Thing Description
     }
   }
 }
-
+```
 
