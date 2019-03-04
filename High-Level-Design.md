@@ -32,6 +32,7 @@ For the first prototype a range of OS sensors have been tested with a Raspberry 
 
 
 ### Raspberry Pi
+![Rapi Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/rapi.png)
 The Raspberry Pi Zero (W) provides the most usable and flexible system to prototype on. This board has already been used for most of the demos by the team during 2018. This will probably be the board first prototype'd with. This platform is capable of running C, C++, Python and JavaScript applications.
 
 ### ESP Espressif
