@@ -42,6 +42,9 @@ Espressif, a Chinese manufacturer is among the cheapest of the microcontrollers 
 
 ### MicroPython
 ![MicroPython Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/micropython.png =100)
+
+<img src="https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/micropython.png" alt="MicroPython" width="200"/>
+
 Micropython produce their own boards and a bare metal implementation version of python on the boards. At the time of writing this company are about to launch the pyboard-d which will provide a python platform containing WiFi and Bluetooth.
 
 ### Espruino
