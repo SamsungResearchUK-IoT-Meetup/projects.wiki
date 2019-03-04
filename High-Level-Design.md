@@ -46,7 +46,7 @@ Espressif, a Chinese manufacturer is among the cheapest of the microcontrollers 
 Micropython produce their own boards and a bare metal implementation version of python on the boards. At the time of writing this company are about to launch the pyboard-d which will provide a python platform containing WiFi and Bluetooth.
 
 ### Espruino
-<img src="https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/espruino.jpeg" alt="Espruino Image" width="200"/>
+<img src="https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/espruino.jpeg" alt="Espruino Image" width="100"/>
 
 Since ARTIK is to be discontinued by Samsung the team have favored working with the Espruino board. The Espruino WiFi board has an ARM Cortex M4 processor and uses the ESP8266 WiFi module for networking. This board has a browser based IDE making it a good choice to prototype with.
 
