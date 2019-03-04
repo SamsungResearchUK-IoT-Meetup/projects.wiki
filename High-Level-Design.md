@@ -22,13 +22,13 @@ The [Gateway Device](https://iot.mozilla.org/gateway/) is running on a Raspberry
 The idea is to put a sensor platform in each meeting room to gather temperature, humidity, light levels, noise, PIR and radar for movement. The platform is to be done cheaply and easily so it could be used as a way to harvest data.
 
 For the first prototype a range of OS sensors have been tested with a Raspberry Pi Zero. Volume of data is made as low as possible since this might be deployed on a WiFi network which is already congested. The demo board will have:
-* Heat/Temperature -DHT22
-* Moisture - BMP 280
-* Light levels (lux) - BH1750
-* Noise levels (dB) - LMV324
-* PIR (digital) - SR501
-* Radar (digital) - RCWL-0516
-* OLED (Display) - SSD1306
+* Heat/Temperature -[DHT22](https://learn.adafruit.com/dht/overview)
+* Moisture - [BMP 280](https://www.bosch-sensortec.com/bst/products/all_products/bmp280)
+* Light levels (lux) - [BH1750](https://www.mysensors.org/build/light-bh1750)
+* Noise levels (dB) - [LMV324](https://cdn.sparkfun.com/datasheets/Sensors/Sound/LMV324.pdf)
+* PIR (digital) - [SR501](https://www.mpja.com/download/31227sc.pdf)
+* Radar (digital) - [RCWL-0516](https://ita.ovh/files/rcwl-0516.pdf)
+* OLED (Display) - [SSD1306](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf)
 
 
 ### Raspberry Pi
