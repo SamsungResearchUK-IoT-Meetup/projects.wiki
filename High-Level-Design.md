@@ -8,6 +8,9 @@ Major software components will also be described. The features and functions for
 
 The idea is to create a sensor ‘farm’ or ‘network’ in the SRUK premises that could collect data from around the building. This could then be analysed by the AI and ML teams. The ‘farm’ would use technology developed and demo'd by the OSG team in 2018 to gather data on a data privacy design started by the [Mozilla Web of Things Gateway](https://iot.mozilla.org/gateway/).
 
+The Architecture of the sensor and gateway is show below:
+![Architecture](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/wot_sensor_and_gateway.png)
+
 
 ## Gateway Device
 
