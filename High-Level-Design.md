@@ -27,6 +27,7 @@ The [Gateway Device](https://iot.mozilla.org/gateway/) is running on a Raspberry
 The idea is to put a sensor platform in each meeting room to gather temperature, humidity, light levels, noise, PIR and radar for movement. The platform is to be done cheaply and easily so it could be used as a way to harvest data.
 
 The architecture of each sensor is based around the same model, where different microcontrollers can use the same system components to obtain the same behavior. This is shown below:
+
 ![Sensor Architecture](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/wot_multimode_sensor.png)
 
 1) Each sensor has it's own WoT schema which is part of the [WoT](https://iot.mozilla.org/wot/#properties-resource) resource with properties appropriate for that sensor. A WoT resource can contain multiple properties. And each property is handled and interpreted by the WoT schema for this device.
