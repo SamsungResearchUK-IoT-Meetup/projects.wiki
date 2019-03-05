@@ -9,6 +9,8 @@ Major software components will also be described. The features and functions for
 The idea is to create a sensor ‘farm’ or ‘network’ in the SRUK premises that could collect data from around the building. This could then be analysed by the AI and ML teams. The ‘farm’ would use technology developed and demo'd by the OSG team in 2018 to gather data on a data privacy design started by the [Mozilla Web of Things Gateway](https://iot.mozilla.org/gateway/).
 
 The Architecture of the sensor and gateway is show below:
+
+
 ![Architecture](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/wot_sensor_and_gateway.png)
 
 
@@ -26,6 +28,12 @@ The idea is to put a sensor platform in each meeting room to gather temperature,
 
 The architecture of each sensor is based around the same model, where different microcontrollers can use the same system components to obtain the same behavior. This is shown below:
 ![Sensor Architecture](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/wot_multimode_sensor.png)
+
+1) Each sensor has it's own WoT schema which is part of the [WoT](https://iot.mozilla.org/wot/#properties-resource) resource with properties appropriate for that sensor. A WoT resource can contain multiple properties. And each property is handled and interpreted by the WoT schema for this device.
+
+2) For the PoC, the sensor will have a very small OLED to allow users to view current sensor data being sampled on the device, connectivity, errors and warnings. The UI uses the OLED driver which can send data via the network or bluetooth stack. 
+
+3) Multimode sensors will have other management functions such as 'on boarding' and 'setup' service. Those will interface directly to the BLE stack. This allows configuration to be done with a BLE enabled device.
 
 For the first prototype a range of OS sensors have been tested with a Raspberry Pi Zero. Volume of data is made as low as possible since this might be deployed on a WiFi network which is already congested. The demo board will have:
 * Heat/Temperature -[DHT22](https://learn.adafruit.com/dht/overview)
