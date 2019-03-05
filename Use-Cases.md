@@ -6,7 +6,7 @@ This document describes all the use cases used for the Samsung Multimodal sensor
 
 ## Use Case 1: The MultiMode Sensor gathers data from all sensors and sends to the Mozilla Gateway
 
-*Primary Actor:* Sensor
+* Primary Actor: * Sensor
 Scope: Multimode sensor and mozilla IoT Gateway
 
 Brief: The sensor reads values from all 6 sensors:
