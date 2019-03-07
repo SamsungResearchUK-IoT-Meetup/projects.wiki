@@ -45,6 +45,40 @@ Extensions:
 
 
 ## Use Case 2: The MultiMode Sensor allows devices to configure WiFi over a Bluetooth Low Energy interface via a PWA.
+**Primary Actor:** MultiMode Sensor
+
+**Scope:** Multimode sensor and any Web Connected Device
+
+**Brief:** The Multimode sensor reads WiFi SSID values local to it. WiFi SSID values are stored in an array and updated periodically via WiFi scanning. The multimode sensor presents a BLE interface with [GATT](https://www.bluetooth.com/specifications/gatt/generic-attributes-overview) attributes that allow the selecting of an available SSID and providing the password to that SSID. 
+
+A mobile device with a PWA uses Web Bluetooth to allow configuration of the [GATT](https://www.bluetooth.com/specifications/gatt/generic-attributes-overview) attributes presented by the Multimode sensor. 
+
+**Postconditions:**
+* The Multimode sensor connects to a SSID.
+* An IP address is obtained.
+* The mDNS broadcasts it's interface to any Gateway devices
+
+**Preconditions:**
+* The Multimode sensor is on.
+* There is an available WiFi connection.
+
+**Triggers:**
+The user selects an available SSID from a selection box on the PWA, an inputs a valid password.
+
+**Basic flow:**
+1. The multimode sensor is powered on and runs a daemon to scan WiFi and enable a BLE [GATT](https://www.bluetooth.com/specifications/gatt/generic-attributes-overview).
+2. A user opens up https://thingsdemo.samsunginter.net and connects to the BLE interface of the Multimode sensor
+3. A user selects an available SSID from the selection box and inputs a valid password.
+4. The Multimode sensor connects to the SSID and obtains an IP address.
+5. The Multimode sensor enables mDNS and broadcasts it's interface.
+6. The OLED display on the Multimode sensor displays 'connected'.
+7. The Multimode sensor displays 'connected' on the BLE interface.
+
+Extensions:
+1. The user selects an incorrect password.
+2. The Multimode sensor presents a 'failed to connect' error and allows the user to try again.
+
+
 
 ## Use Case 3: A user can change the transmission of data for all sensors between 3 and 20 times per minute using a PWA.
 
