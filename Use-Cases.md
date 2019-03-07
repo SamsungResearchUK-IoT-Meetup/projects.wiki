@@ -44,6 +44,8 @@ The user selects 'activate' on the BLE PWA Interface, or via a developer interfa
 Extensions:
 
 
+***
+
 ## Use Case 2: The MultiMode Sensor allows devices to configure WiFi over a Bluetooth Low Energy interface via a PWA.
 
 **Primary Actor:** MultiMode Sensor
@@ -81,6 +83,8 @@ The user selects an available SSID from a selection box on the PWA, an inputs a 
 
 
 
+***
+
 ## Use Case 3: A user can change the transmission of data for all sensors between 3 and 20 times per minute using a PWA.
 
 **Primary Actor:** MultiMode Sensor
@@ -114,6 +118,8 @@ The user selects and changes the sampling frequencey from a selection box on the
 **Extensions:**
 
 
+
+***
 
 ## Use Case 4: A user can select to display data from only one sensor using a PWA.
 
@@ -153,6 +159,8 @@ The user selects and changes values for the display of sensor data.
 **Extensions:**
 
 
+
+***
 
 ## Use Case 5: A user can make a sensor stop and start transmitting data using a PWA.
 
