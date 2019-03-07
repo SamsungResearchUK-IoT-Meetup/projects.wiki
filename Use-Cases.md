@@ -41,3 +41,36 @@ The user selects 'activate' on the BLE PWA Interface, or via a developer interfa
 6. The OLED display represents the values for that read cycle on the display and if they were successfully sent.
 
 Extensions:
+
+
+## Use Case 2: The MultiMode Sensor allows devices to configure WiFi over a Bluetooth Low Energy interface via a PWA.
+
+## Use Case 3: A user can change the transmission of data for all sensors between 3 and 20 times per minute using a PWA.
+
+## Use Case 4: A user can select to display data from only one sensor using a PWA.
+
+## Use Case 5: A user can make a sensor stop and start transmitting data using a PWA.
+
+## Use Case 6: A user can select to see the max and minimum values from any sensor on the Multimode Sensor using a PWA.
+
+## Use Case 7: A user can select to set an alert on any measured value on the Multimode Sensor via a PWA.
+
+
+## Use Case 8: A user can change the transmission of data for all sensors between 3 and 20 times per minute using an AR interface.
+
+## Use Case 9: A user can select to display data from only one sensor using an AR interface.
+
+## Use Case 10: A user can make a sensor stop and start transmitting data using an AR interface.
+
+## Use Case 11: A user can select to see the max and minimum values from any sensor on the Multimode Sensor using an AR interface.
+
+## Use Case 12: A user can select to set an alert on any measured value on the Multimode Sensor via an AR interface.
+
+## Use Case 13: On the Mozilla IoT Gateway the Multimode sensor displays all current values measured by it.
+
+## Use Case 14: The Mozilla IoT Gateway stores results from the Multimode sensor in an SQLite Database.
+
+
+
+
+
