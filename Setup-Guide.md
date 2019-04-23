@@ -84,19 +84,54 @@ Type "help()" for more information.
 >>>
 ```
 
-To prove our file exists and can be used we can simply import it via the repl
+To prove our file exists and can be used we can simply import it via the repl like so:
 
 
+```
+>>> from hello import hellome
+>>> hellome('Nick')
+***Test program started***
+the name is:  Nick
+>>>
+```
 
-
-
-
-
-
-
-
+To exit the repl use CTRL+X.
 
 #### Pasting code via repl
 
+You can override a file dynamically via the repl to test out your changes. Consider we want to change our python function 'hellome'. We want it to print out ** ***2019 Test program started*** **. We can do this with an interactive ** copy ** mode in the repl. 
+By typing CTRL+e in the repl it will be put into a copy text editor mode. Below we hit CTRL+e and paste in our new code. To exit and run the code hit CTRL+d.
+
+```
+>>> 
+paste mode; Ctrl-C to cancel, Ctrl-D to finish
+=== def hellome(name):
+=== 
+===     print("*** 2019 Test program started***")
+===     print("the name is: ", name)
+=== 
+>>> 
+```
+
+Now we are in a position to use the new function.
+
+```
+>>> hellome('Nick')
+*** 2019 Test program started***
+the name is:  Nick
+>>>
+```
+
 #### Re-reading code and running without pressing reset
+
+While in the repl simply hit CTRL+d, which will cause the microcontroller to do a soft reset. Pulling in the new files. What you can do in this instance is have to rshell's running. One can have the repl up, while the other can be used to copy new files across.
+
+```
+>>> 
+PYB: sync filesystems
+PYB: soft reboot
+MicroPython v1.9.4-925-g8edf1205f-dirty on 2019-01-16; PYBD_SF2 with STM32F722IEK
+Type "help()" for more information.
+>>> 
+```
 
