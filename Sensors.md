@@ -16,6 +16,8 @@ The SR-501 PIR sensor documentation can be found [here](https://www.mpja.com/dow
 | 3             | Ground                 | Connected to ground of circuit |
 
 ![PIR Image](https://github.com/SamsungResearchUK-IoT-Meetup/assets/blob/master/images/iot-main.png)
+![PIR Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/assets/HC-SR501-PINOUT.jpg)
+
 
 ### Repeatable (H) Mode
 In Repeatable(H) mode the output pin Dout will go high (3.3V) when a person is detected within range and goes low after a particular time (time is set by “Off time control” potentiometer). In this mode the output pin will go high irrespective of whether the person is still present inside the range or has left the area. The sensitivity can be set using the “sensitivity control” potentiometer
