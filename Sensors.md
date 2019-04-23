@@ -15,7 +15,6 @@ The SR-501 PIR sensor documentation can be found [here](https://www.mpja.com/dow
 | 2             | High/Low Ouput (Dout)  | Digital pulse high (3.3V) when triggered (motion detected) digital low(0V) when idle(no motion detected |
 | 3             | Ground                 | Connected to ground of circuit |
 
-![PIR Image](https://github.com/SamsungResearchUK-IoT-Meetup/assets/blob/master/images/iot-main.png)
 ![PIR Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/HC-SR501-PINOUT.jpg)
 
 
