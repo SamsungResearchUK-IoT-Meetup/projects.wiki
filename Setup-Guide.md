@@ -6,7 +6,7 @@ The setup guide is written to help you get up and running with. The Wiki will po
 
 There are many guides on getting started for Micropython. Unfortunately google dominates the listings with the ESP and Micropython. The place to get started with pyboard D, or the default pyboard [is here](https://docs.micropython.org/en/latest/pyboard/tutorial/script.html),
 
-Once you have plugged in your board and got your hello world application running you may get frustrated in continually copying a file over, pressing the restart button on the board and attaching your (repl)[https://pythonprogramminglanguage.com/repl/]. It takes time! Even though this process is a huge step advantage over most other environments there is a way to do this in a more slick way.
+Once you have plugged in your board and got your hello world application running you may get frustrated in continually copying a file over, pressing the restart button on the board and attaching your [repl](https://pythonprogramminglanguage.com/repl/). It takes time! Even though this process is a huge step advantage over most other environments there is a way to do this in a more slick way.
 
 ### RSHELL Environment
 
