@@ -16,7 +16,7 @@ The SR-501 PIR sensor documentation can be found [here](https://www.mpja.com/dow
 | 3             | Ground                 | Connected to ground of circuit |
 
 ![PIR Image](https://github.com/SamsungResearchUK-IoT-Meetup/assets/blob/master/images/iot-main.png)
-![PIR Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/assets/HC-SR501-PINOUT.jpg)
+![PIR Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/HC-SR501-PINOUT.jpg)
 
 
 ### Repeatable (H) Mode
