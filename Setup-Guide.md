@@ -30,6 +30,72 @@ From your command line let's create your virtual python environment.
 
 #### Copying Files Via rshell
 
+Rshell will provide you with a terminal that mounts the flash drive and SD card on the microcontroller as if it was on your machine. Your flash drive will already be accessible as a USB Mass Storage Device (MSB), but this allows you to use copy and the repl interactively. To start make sure you have already activated your virtual envorionment then do:
+
+
+```
+/> rshell
+(sruk-iot-meetup) nherriot@Zenbook-UX32A ~/virtalenv/sruk-iot-meetup/projects/micropython/test-programs/tiles $ rshellConnecting to /dev/ttyACM0 (buffer-size 512)...
+Trying to connect to REPL  connected
+Testing if sys.stdin.buffer exists ... Y
+Retrieving root directories ... /flash/
+Setting time ... Apr 23, 2019 14:08:34
+Evaluating board_name ... pyboard
+Retrieving time epoch ... Jan 01, 2000
+Welcome to rshell. Use Control-D (or the exit command) to exit rshell.
+```
+Once you see this output you are connected via rshell. You can view files on the pyboard using the ** ls ** command. 
+
+```
+home/nherriot/virtalenv/sruk-iot-meetup/projects/micropython/test-programs/tiles> ls -l /flash/
+  1727 Apr 17 15:27 README.md
+   698 Mar  3 16:45 README.txt
+   366 Dec 31 2014  boot.py
+    21 Dec 31 1999  hello.py
+    34 Dec 31 2014  main.py
+  2786 Dec 31 2014  pybcdc.inf
+  3721 Sep 20 2018  tile_one-orig.py
+  6029 Dec 31 1999  tile_one.py
+```
+To copy a file to the board you can simply use the ** cp ** command. I've coped a hello.py file to my board:
+
+```
+/home/nherriot/virtalenv/sruk-iot-meetup/projects/micropython/test-programs/tiles> cp hello.py /flash/
+```
+My python file looked like:
+
+```python
+print("hello world 2")
+
+def hellome(name):
+
+    print("***Test program started***")
+    print("the name is: ", name)
+```
+
+Now we can start the repl and use the file like so:
+
+```
+/> repl
+Entering REPL. Use Control-X to exit.
+>
+MicroPython v1.9.4-925-g8edf1205f-dirty on 2019-01-16; PYBD_SF2 with STM32F722IEK
+Type "help()" for more information.
+>>>
+```
+
+To prove our file exists and can be used we can simply import it via the repl
+
+
+
+
+
+
+
+
+
+
+
 #### Pasting code via repl
 
 #### Re-reading code and running without pressing reset
