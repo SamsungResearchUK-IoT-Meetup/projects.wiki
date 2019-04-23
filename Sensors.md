@@ -9,12 +9,11 @@ The SR-501 PIR sensor documentation can be found [here](https://www.mpja.com/dow
 
 Pin Configuration
 
-Pin Number     Pin Name               Description
-
-1              Vcc                    Input voltage is +5V for typical applications. Can range from 4.5V- 12V
-
-2              High/Low Ouput (Dout)  Digital pulse high (3.3V) when triggered (motion detected) digital low(0V) when idle(no motion detected
-3              Ground                 Connected to ground of circuit
+| Pin Number    | Pin Name               |Description        |
+|---------------|------------------------|-------------------|
+| 1             | Vcc                    | Input voltage is +5V for typical applications. Can range from 4.5V- 12V |
+| 2             | High/Low Ouput (Dout)  | Digital pulse high (3.3V) when triggered (motion detected) digital low(0V) when idle(no motion detected |
+| 3             | Ground                 | Connected to ground of circuit |
 
 
 ### Repeatable (H) Mode
