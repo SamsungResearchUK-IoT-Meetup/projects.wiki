@@ -24,4 +24,9 @@ Each meeting room and area will have a sensor deployed that will measure:
 The sensors will allow configuration via a mobile device. Data will be sent to an IoT Gateway - which is using the [Mozilla IoT Gateway](https://iot.mozilla.org/gateway/). The data will be stored in a DB and a data pipeline will be used to pull data and processed by the AI team.
 
 ### High Level Design
-The WiKi contains a [HLD of the project](https://github.com/SRUK-IoT-Meetup/projects/wiki/High-Level-Design). It's accessible from the right panel menu too.
+The WiKi contains a [HLD of the project](https://github.com/SRUK-IoT-Meetup/projects/wiki/High-Level-Design). It's accessible from the right top panel menu called 'pages'. When you open this panel you can also select any other page that has been added to this Wiki.
+
+### Setup Guide
+The Wiki contains setup guides which help you get a microcontroller configured to be able to run the programs that are written in this repository. The guides will take you from initial plugin of the device to your normal work flow. In many cases, the Wiki will point you to the official guide to get up and running, but where it adds value is to setup a proper developer work flow which in many cases is not easy to find in one place.
+
+The micropython workflow setup guide [is here](https://github.com/SRUK-IoT-Meetup/projects/wiki/Setup-Guide)
