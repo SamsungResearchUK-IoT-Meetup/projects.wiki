@@ -18,7 +18,7 @@ The problem is we need to be able to put new code onto the device and have the c
 
 #### Install rshell
 
-To do this we will create a virtual environment on our machine is you don't know about this or how to do it go to this setup guide in (creating python virtual environments)[https://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/]. In a nutshell - we are making sure we keep separate our python work with your installed python libraries already on your system. And we are also allowing the system to use different versions of python if needed. Once you have installed virtualenv move on to creating your environment.
+To do this we will create a virtual environment on our machine is you don't know about this or how to do it go to this setup guide in creating python (virtual environments)[https://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/] . In a nutshell - we are making sure we keep separate our python work with your installed python libraries already on your system. And we are also allowing the system to use different versions of python if needed. Once you have installed virtualenv move on to creating your environment.
 
 From your command line let's create your virtual python environment.
 
