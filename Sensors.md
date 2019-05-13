@@ -24,3 +24,12 @@ In Repeatable(H) mode the output pin Dout will go high (3.3V) when a person is d
 ### Non Repeatable (L) Mode
 In “I” mode the output pin Dout will go high (3.3V) when  a person is detected within range and will stay high as long as he/she stays within the limit of the Sensors range. Once the person has left the area the pin will go low after the particular time which can be set using the potentiometer. The sensitivity can be set using the “sensitivity control” potentiometer
 
+### PIR Setup
+The PIR sensor is defaulted to 'Repeatable' mode. Meaning it will go 'high' when it detects movement and keeps it high for a wait period. To setup the sensor we reduce the wait period to it's minimum amount - 4 seconds - by turning the time delay adjust pot to the minimum amount. This gives a good signal pulse to be captured by the PIR driver and processed. 
+
+### Testing The Driver
+The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/test-programs/pir-sensor/sr_501_sensor.py). The sr_501_sensor.py file is really a wrapper over the micropython interrupt handlers. It allows you to create an object to manage your connection, get basic information from your PIR sensor and provide the object a callback function to be called when signals are detected from the PIR sensor.
+
+A basic example with a sensor having pin 3 connected to X1 on the micropython board, pin 1 to VCC and pin 3 on ground (GND) you can easily create a PIR object and test with the following code:
+
+
