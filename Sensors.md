@@ -91,6 +91,7 @@ The PIR public Object Attributes can tell you the start time **start_time** of t
 >>> p1.pir_pin
 'X1'
 >>>
+```
 
 #### Stopping the PIR
 The PIR object can be stopped. In other words it will no longer report when objects are being detected via the interrupt handler using the **stop()** method. This can be run simple like:
