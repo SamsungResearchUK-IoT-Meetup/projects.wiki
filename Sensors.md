@@ -32,4 +32,22 @@ The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Mee
 
 A basic example with a sensor having pin 3 connected to X1 on the micropython board, pin 1 to VCC and pin 3 on ground (GND) you can easily create a PIR object and test with the following code:
 
+```python
+/> rshell
+/> repl
+>>> import pyb
+>>> import time
+>>> import sr_501_sensor
+>>> from sr_501_sensor import PIR
+>>> p1 = PIR(pir_pin_id='X1')
+>>> p1.start()
+(True, None)
+>>> PIR callback called with line number:  0
+*** Test callback function ***
+    Line value is:    0 
+    Program Time is:  611147966
+PIR callback called with line number:  0
+```
+
+
 
