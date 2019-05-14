@@ -30,6 +30,7 @@ The PIR sensor is defaulted to 'Repeatable' mode. Meaning it will go 'high' when
 ### Testing The Driver
 The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/test-programs/pir-sensor/sr_501_sensor.py). The sr_501_sensor.py file is really a wrapper over the micropython interrupt handlers. It allows you to create an object to manage your connection, get basic information from your PIR sensor and provide the object a callback function to be called when signals are detected from the PIR sensor.
 
+#### Start PIR Sensor
 A basic example with a sensor having pin 3 connected to X1 on the micropython board, pin 1 to VCC and pin 3 on ground (GND) you can easily create a PIR object and test with the following code:
 
 ```python
@@ -39,7 +40,7 @@ A basic example with a sensor having pin 3 connected to X1 on the micropython bo
 >>> import time
 >>> import sr_501_sensor
 >>> from sr_501_sensor import PIR
->>> p1 = PIR(pir_pin_id='X1')
+>>> p1 = PIR(pir_pin_id='X1')        # Creates a PIR object
 >>> p1.start()
 (True, None)
 >>> PIR callback called with line number:  0
@@ -47,6 +48,19 @@ A basic example with a sensor having pin 3 connected to X1 on the micropython bo
     Line value is:    0 
     Program Time is:  611147966
 PIR callback called with line number:  0
+```
+#### Getting Statistics
+To get statistics from the PIR sensor you can call the methods pir_stats() and pir_total() like this:
+
+```python
+>>> p1.pir_stats()
+{'Last Event': 611150071, 'Trigger Events': 16, 'Start Time': 611145275}
+>>> 
+>>> 
+>>> 
+>>> p1.pir_total()
+16
+>>>
 ```
 
 
