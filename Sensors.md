@@ -41,7 +41,7 @@ A basic example with a sensor having pin 3 connected to X1 on the micropython bo
 >>> import sr_501_sensor
 >>> from sr_501_sensor import PIR
 >>> p1 = PIR(pir_pin_id='X1')        # Creates a PIR object
->>> p1.start()
+>>> p1.start()                       # Starts the PIR sensor to detect objects.
 (True, None)
 >>> PIR callback called with line number:  0
 *** Test callback function ***
@@ -55,13 +55,32 @@ To get statistics from the PIR sensor you can call the methods pir_stats() and p
 ```python
 >>> p1.pir_stats()
 {'Last Event': 611150071, 'Trigger Events': 16, 'Start Time': 611145275}
->>> 
->>> 
->>> 
+>>>  
 >>> p1.pir_total()
 16
 >>>
 ```
+The pir_total method returns the total number of times the sensor has detected objects since the controller has been started. The pir_stats method returns the last event time it detected an object, the start time of the PIR object **i.e. since the object was instantiated** and how many times it has detected objects.
 
+### Detecting Current Activity
+The PIR sensor has two methods to find out it's current state. There are two states to worry about here, the first is if the PIR sensor has been activated to detect objects **is_active**, and the second method is to tell you if it currently has detected something **is_currently_active**. Things to note, **is_currently_active** is really useful as a debug tool. It allows you to find out if the pin is 'high' when issued. Examples of using the methods can be used like this:
 
+```python
+>>> p1.is_active()
+True
+>>> 
+>>> p1.is_currently_active()
+0
+>>> p1.is_currently_active()
+1
+>>>
+```
 
+#### PIR Object Attributes
+The PIR public Object Attributes can tell you the start time **start_time**, and the current PIR pin **pir_pin**. Examples of using the methods can be used like this:
+```python
+>>> p1.start_time
+611145275
+>>> p1.pir_pin
+'X1'
+>>>
