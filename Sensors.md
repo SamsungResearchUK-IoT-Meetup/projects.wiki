@@ -31,7 +31,7 @@ The PIR sensor is defaulted to 'Repeatable' mode. Meaning it will go 'high' when
 The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/test-programs/pir-sensor/sr_501_sensor.py). The sr_501_sensor.py file is really a wrapper over the micropython interrupt handlers. It allows you to create an object to manage your connection, get basic information from your PIR sensor and provide the object a callback function to be called when signals are detected from the PIR sensor.
 
 #### Start PIR Sensor
-A basic example with a sensor having pin 3 connected to X1 on the micropython board, pin 1 to VCC and pin 3 on ground (GND) you can easily create a PIR object and test with the following code:
+A basic example with a sensor having pin 3 connected to X1 on the micropython board, pin 1 to VCC and pin 3 to ground (GND). You can easily create a PIR object and test with the following code:
 
 ```python
 /> rshell
@@ -50,7 +50,7 @@ A basic example with a sensor having pin 3 connected to X1 on the micropython bo
 PIR callback called with line number:  0
 ```
 #### Getting Statistics
-To get statistics from the PIR sensor you can call the methods pir_stats() and pir_total() like this:
+To get statistics from the PIR sensor you can call the methods **pir_stats()** and **pir_total()** like this:
 
 ```python
 >>> p1.pir_stats()
@@ -60,10 +60,17 @@ To get statistics from the PIR sensor you can call the methods pir_stats() and p
 16
 >>>
 ```
-The pir_total method returns the total number of times the sensor has detected objects since the controller has been started. The pir_stats method returns the last event time it detected an object, the start time of the PIR object **i.e. since the object was instantiated** and how many times it has detected objects.
+The **pir_total** method returns the total number of times the sensor has detected objects since the controller has been started. 
 
-### Detecting Current Activity
-The PIR sensor has two methods to find out it's current state. There are two states to worry about here, the first is if the PIR sensor has been activated to detect objects **is_active**, and the second method is to tell you if it currently has detected something **is_currently_active**. Things to note, **is_currently_active** is really useful as a debug tool. It allows you to find out if the pin is 'high' when issued. Examples of using the methods can be used like this:
+The **pir_stats** method returns three things:
+1) the last time it detected an object, 
+2) the start time of the PIR object **i.e. since the object was instantiated**; and 
+3) how many times it has detected objects.
+
+#### Detecting Current Activity
+The PIR sensor has two methods to find out it's current state. There are two states to worry about here, the first tells you if the PIR sensor has been activated to detect objects and is called **is_active**.
+
+The second method tells you if it is currently detecting something and is called **is_currently_active**. Things to note, **is_currently_active** is really useful as a debug tool. It allows you to find out if the pin is 'high' when issued. Examples of using the methods can be used like this:
 
 ```python
 >>> p1.is_active()
@@ -77,10 +84,19 @@ True
 ```
 
 #### PIR Object Attributes
-The PIR public Object Attributes can tell you the start time **start_time**, and the current PIR pin **pir_pin**. Examples of using the methods can be used like this:
+The PIR public Object Attributes can tell you the start time **start_time** of the PIR object, and the current PIR pin **pir_pin**. Examples of using the methods can be used like this:
 ```python
 >>> p1.start_time
 611145275
 >>> p1.pir_pin
 'X1'
 >>>
+
+#### Stopping the PIR
+The PIR object can be stopped. In other words it will no longer report when objects are being detected via the interrupt handler using the **stop()** method. This can be run simple like:
+```python
+>>> p1.stop()
+(True, 'OK')
+>>>
+```
+
