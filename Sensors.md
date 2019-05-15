@@ -121,7 +121,8 @@ The pin configuration is:
 
 Here we use Pin 'GND', 'OUT' and 'VIN'.
 
-![PIR Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/HC-SR501-PINOUT.jpg)
+![RCWL-0516 Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/HC-SR501-PINOUT.jpg)
+![RCWL-0516 board](https://github.com/jdesbonnet/RCWL-0516/blob/master/images/RCWL-0516-board.jpg)
 
 
 ## Microwave Radar Sensor Setup
