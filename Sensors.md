@@ -124,7 +124,7 @@ Here we use Pin 'GND', 'OUT' and 'VIN'. Where the ground (GND) is connected to t
 ![RCWL-0516 board](https://github.com/jdesbonnet/RCWL-0516/blob/master/images/RCWL-0516-board.jpg)
 
 
-## Microwave Radar Sensor Setup
+### Microwave Radar Sensor Setup
 The Microwave Radar sensor is defaulted to detect and hold the 'OUT' Pin high for 4 seconds after detecting movement. Meaning it will go 'high' when it detects movement and keeps it high for this wait period. 
 
 ### Testing The Driver
