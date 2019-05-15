@@ -31,7 +31,7 @@ The PIR sensor is defaulted to 'Repeatable' mode. Meaning it will go 'high' when
 The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/test-programs/pir-sensor/sr_501_sensor.py). The sr_501_sensor.py file is really a wrapper over the micropython interrupt handlers. It allows you to create an object to manage your connection, get basic information from your PIR sensor and provide the object a callback function to be called when signals are detected from the PIR sensor.
 
 #### Start PIR Sensor
-A basic example with a sensor having pin 3 connected to X1 on the micropython board, pin 1 to VCC and pin 3 to ground (GND). You can easily create a PIR object and test with the following code:
+A basic example with a sensor having pin 2 connected to X1 on the micropython board, pin 1 to VCC and pin 3 to ground (GND). You can easily create a PIR object and test with the following code:
 
 ```python
 /> rshell
@@ -119,20 +119,19 @@ The pin configuration is:
 | VIN   | 4 - 28V supply voltage                                |
 | CDS   | LDR 10-20k RL, U_LDR > 0.7V = On                      |
 
-Here we use Pin 'GND', 'OUT' and 'VIN'.
+Here we use Pin 'GND', 'OUT' and 'VIN'. Where the ground (GND) is connected to the ground terminal of the micropython board, 'VIN' is connected to Pin 'VIN' ([Pin 5 on WBUS-DIP68](https://pybd.io/hw/wbus_dip68.html)) and 'OUT' is configured to the Pin used in your code to detect movement.
 
-![RCWL-0516 Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/HC-SR501-PINOUT.jpg)
 ![RCWL-0516 board](https://github.com/jdesbonnet/RCWL-0516/blob/master/images/RCWL-0516-board.jpg)
 
 
 ## Microwave Radar Sensor Setup
-The Microwave Radar sensor is defaulted to 'Repeatable' mode. Meaning it will go 'high' when it detects movement and keeps it high for a wait period. To setup the sensor we reduce the wait period to it's minimum amount - 4 seconds - by turning the time delay adjust pot to the minimum amount. This gives a good signal pulse to be captured by the PIR driver and processed. 
+The Microwave Radar sensor is defaulted to detect and hold the 'OUT' Pin high for 4 seconds after detecting movement. Meaning it will go 'high' when it detects movement and keeps it high for this wait period. 
 
 ### Testing The Driver
-The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/test-programs/pir-sensor/sr_501_sensor.py). The sr_501_sensor.py file is really a wrapper over the micropython interrupt handlers. It allows you to create an object to manage your connection, get basic information from your PIR sensor and provide the object a callback function to be called when signals are detected from the PIR sensor.
+The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/test-programs/microwave-sensor/rcwl_0516_sensor.py). The rcwl_0516_sensor.py file is really a wrapper over the micropython interrupt handlers. It allows you to create an object to manage your connection, get basic information from your Microwave Radar sensor and provide the object a callback function to be called when signals are detected from the Microwave Radar sensor.
 
-#### Start PIR Sensor
-A basic example with a sensor having pin 3 connected to X1 on the micropython board, pin 1 to VCC and pin 3 to ground (GND). You can easily create a PIR object and test with the following code:
+#### Start Microwave Radar Sensor
+A basic example with a sensor having pin 3 connected to X1, pin 4 to VCC and pin 2 to ground (GND) on the [Micropython Board](https://pybd.io/hw/wbus_dip68.html ). You can easily create a Microwave Radar sensor object and test with the following code:
 
 ```python
 /> rshell
