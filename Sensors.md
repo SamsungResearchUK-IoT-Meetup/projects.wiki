@@ -138,65 +138,65 @@ A basic example with a sensor having pin 3 connected to X1, pin 4 to VCC and pin
 /> repl
 >>> import pyb
 >>> import time
->>> import sr_501_sensor
->>> from sr_501_sensor import PIR
->>> p1 = PIR(pir_pin_id='X1')        # Creates a PIR object
->>> p1.start()                       # Starts the PIR sensor to detect objects.
+>>> import rcwl_0516_sensor
+>>> from  rcwl_0516_sensor import MicrowaveRadar
+>>> mr1 = MicrowaveRadar(mr_pin_id='X2')        # Creates a MicrowaveRadar object
+>>> mr1.start()                                 # Starts the MicrowaveRadar sensor to detect objects.
 (True, None)
->>> PIR callback called with line number:  0
+>>> MicrowaveRadar callback called with line number:  1
 *** Test callback function ***
-    Line value is:    0 
+    Line value is:    1 
     Program Time is:  611147966
-PIR callback called with line number:  0
+MicrowaveRadar callback called with line number:  1
 ```
 #### Getting Statistics
-To get statistics from the PIR sensor you can call the methods **pir_stats()** and **pir_total()** like this:
+To get statistics from the MicrowaveRadar sensor you can call the methods **mr_stats()** and **mr_total()** like this:
 
 ```python
->>> p1.pir_stats()
+>>> mr1.mr_stats()
 {'Last Event': 611150071, 'Trigger Events': 16, 'Start Time': 611145275}
 >>>  
->>> p1.pir_total()
+>>> mr1.mr_total()
 16
 >>>
 ```
-The **pir_total** method returns the total number of times the sensor has detected objects since the controller has been started. 
+The **mr_total** method returns the total number of times the sensor has detected objects since the controller has been started. 
 
-The **pir_stats** method returns three things:
+The **mr_stats** method returns three things:
 1) the last time it detected an object, 
-2) the start time of the PIR object **i.e. since the object was instantiated**; and 
+2) the start time of the MicrowaveRadar object **i.e. since the object was instantiated**; and 
 3) how many times it has detected objects.
 
 #### Detecting Current Activity
-The PIR sensor has two methods to find out it's current state. There are two states to worry about here, the first tells you if the PIR sensor has been activated to detect objects and is called **is_active**.
+The MicrowaveRadar sensor has two methods to find out it's current state. There are two states to worry about here, the first tells you if the MicrowaveRadar sensor has been activated to detect objects and is called **is_active**.
 
 The second method tells you if it is currently detecting something and is called **is_currently_active**. Things to note, **is_currently_active** is really useful as a debug tool. It allows you to find out if the pin is 'high' when issued. Examples of using the methods can be used like this:
 
 ```python
->>> p1.is_active()
+>>> mr1.is_active()
 True
 >>> 
->>> p1.is_currently_active()
+>>> mr1.is_currently_active()
 0
->>> p1.is_currently_active()
+>>> mr1.is_currently_active()
 1
 >>>
 ```
 
-#### PIR Object Attributes
-The PIR public Object Attributes can tell you the start time **start_time** of the PIR object, and the current PIR pin **pir_pin**. Examples of using the methods can be used like this:
+#### MicrowaveRadar Object Attributes
+The MicrowaveRadar public Object Attributes can tell you the start time **start_time** of the MicrowaveRadar object, and the current MicrowaveRadar pin **mr_pin**. Examples of using the methods can be used like this:
 ```python
->>> p1.start_time
+>>> mr1.start_time
 611145275
->>> p1.pir_pin
-'X1'
+>>> mr1.mr_pin
+'X2'
 >>>
 ```
 
-#### Stopping the PIR
-The PIR object can be stopped. In other words it will no longer report when objects are being detected via the interrupt handler using the **stop()** method. This can be run simple like:
+#### Stopping the MicrowaveRadar
+The MicrowaveRadar object can be stopped. In other words it will no longer report when objects are being detected via the interrupt handler using the **stop()** method. This can be run simple like:
 ```python
->>> p1.stop()
+>>> mr1.stop()
 (True, 'OK')
 >>>
 ```
