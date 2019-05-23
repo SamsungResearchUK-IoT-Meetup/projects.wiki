@@ -203,7 +203,7 @@ The MicrowaveRadar object can be stopped. In other words it will no longer repor
 
 ## OLED Display
 
-The OLED Display driver documentation can be found [here](https://www.mpja.com/download/31227sc.pdf). The pin configuration is:
+The OLED Display driver documentation can be found [here](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf). The pin configuration is:
 
 ### Pin Configuration
 
@@ -214,7 +214,12 @@ The OLED Display driver documentation can be found [here](https://www.mpja.com/d
 | 3             | SCL                    | I2C Clock line    |
 | 4             | SDA                    | I2C Data line     |
 
-![PIR Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/HC-SR501-PINOUT.jpg)
+![PIR Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/oled.jpg)
+
+The OLED Display driver is a monochrome 128x64 Dot Matrix display. The version used in the lab is controlled over an I2C protocol Pin. Fortunately there is already a driver written for this display which is (here)[https://github.com/micropython/micropython/blob/master/drivers/display/ssd1306.py]. This driver file is copied locally to our project directory and used to control the display.
+
+
+
 
 
 
