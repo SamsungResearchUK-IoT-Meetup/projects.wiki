@@ -200,3 +200,22 @@ The MicrowaveRadar object can be stopped. In other words it will no longer repor
 (True, 'OK')
 >>>
 ```
+
+## OLED Display
+
+The OLED Display driver documentation can be found [here](https://www.mpja.com/download/31227sc.pdf). The pin configuration is:
+
+### Pin Configuration
+
+| Pin Number    | Pin Name               |Description        |
+|---------------|------------------------|-------------------|
+| 1             | Ground                 | Connected to ground of circuit |
+| 2             | Vcc                    | Vcc between 3.3V to 5V |
+| 3             | SCL                    | I2C Clock line    |
+| 4             | SDA                    | I2C Data line     |
+
+![PIR Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/HC-SR501-PINOUT.jpg)
+
+
+
+
