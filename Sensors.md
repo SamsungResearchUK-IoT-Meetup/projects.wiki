@@ -203,7 +203,9 @@ The MicrowaveRadar object can be stopped. In other words it will no longer repor
 
 ## OLED Display
 
-The OLED Display driver documentation can be found [here](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf). The pin configuration is:
+The OLED Display driver documentation can be found [here](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf). The OLED Display driver is a monochrome 128x64 Dot Matrix display. The version used in the lab is controlled over an I2C protocol Pin. Fortunately there is already a driver written for this display which is (here)[https://github.com/micropython/micropython/blob/master/drivers/display/ssd1306.py]. This driver file is copied locally to our project directory and used to control the display.
+
+The pin configuration is:
 
 ### Pin Configuration
 
@@ -216,7 +218,13 @@ The OLED Display driver documentation can be found [here](https://cdn-shop.adafr
 
 ![PIR Image2](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/oled.png)
 
-The OLED Display driver is a monochrome 128x64 Dot Matrix display. The version used in the lab is controlled over an I2C protocol Pin. Fortunately there is already a driver written for this display which is (here)[https://github.com/micropython/micropython/blob/master/drivers/display/ssd1306.py]. This driver file is copied locally to our project directory and used to control the display.
+The image above is slightly different to the lab version in that Ground (GND) and Power (Vcc) are reversed. To use the OLED display we connected Pins:
+* Pin 1 to GND (Pin 1 or 2 on the (WBUS-DIP68)[https://pybd.io/hw/wbus_dip68.html])
+* Pin 2 to VIN (Pin 5 on WBUS-DIP68)
+* Pin 3 (SCL) to X9 (Pin 48 on WBUS-DIP68). You can see Pins used on the microcontroller for I2C (here)[https://pybd.io/hw/pybd_sfxw.html].
+* Pin 3 (SDC) to X10 (Pin 50 on WBUS-DIP68). You can see Pins used on the microcontroller for I2C (here)[https://pybd.io/hw/pybd_sfxw.html].
+
+
 
 
 
