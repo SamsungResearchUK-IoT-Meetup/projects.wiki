@@ -224,9 +224,52 @@ The image above is slightly different to the lab version in that Ground (GND) an
 * Pin 3 (SCL) to X9 (Pin 48 on WBUS-DIP68). You can see Pins used on the microcontroller for I2C [here](https://pybd.io/hw/pybd_sfxw.html).
 * Pin 3 (SDC) to X10 (Pin 50 on WBUS-DIP68). You can see Pins used on the microcontroller for I2C [here](https://pybd.io/hw/pybd_sfxw.html).
 
+## Possible Pin Configuration
 The OLED Display uses the I2C bus on the microcontroller. To find out what possible Pin's can be used for the I2C bus you can [check here](https://store.micropython.org/media/products/PYBD_SF2_W4F2_ds2.jpg). Possible Pin's are X9, X10 and Y9, Y10 for SCL (clock) and SDA (data) lines respectively. i.e. there are 2 I2C bus controllers that are exposed on the board.
+As mentioned above, this was tested using Pin X9 and X10.
 
- 
+### Testing The Driver And OLED Display
+The driver for the OLED is already written and part of the [micropython github repo here](https://github.com/micropython/micropython/blob/master/drivers/display/ssd1306.py). The driver is also copied locally onto our [test-programs](https://github.com/SamsungResearchUK-IoT-Meetup/projects/tree/master/micropython/test-programs) directory and our [dirvers](https://github.com/SamsungResearchUK-IoT-Meetup/projects/tree/master/micropython/multimode-sensor/drivers) directory.
+
+#### Setup Driver
+To setup the driver to test, simple copy it to the microcontroller
+
+```python
+/> rshell
+/>  cp ssd1306.py /flash
+```
+
+#### Driver Description And Methods/Functions
+The driver sub classes the **frambuf** class in micropython. It provides functions to:
+* initialize the display for a set size and width;
+* power off;
+* power on;
+* set contrast;
+* invert display;
+* show a set frame;
+* control as an I2C or SPI bus; and
+* write text to be displayed at a particular 'x' and 'y' position. 
+
+Lets look at trying a simple **hello world** to the screen.
+
+##### Creating The SSD1306 Object #####
+Assuming you have copied the file onto your flash drive on the microcontroller you first have to import the driver, then create the object using the correct screen size and I2C address to instantiate the object.
+
+```python
+>>> import ssd1306
+>>> from machine import Pin
+>>> from machine import I2C
+>>> from ssd1306 import SSD1306_I2C
+>>> i2c = I2C(scl=Pin('X9'), sda=machine.Pin('X10'))       # 2) Create i2c object
+>>> oled = SSD1306_I2C(128, 64, i2c, 0x3c)                 # 3) Create OLED object
+>>> i2c.scan()
+[60]
+```
+1) We first **import** the classes **Pin**, **I2C**, and **SSD1306_I2C**. Note that we are using the I2C OLED, so we are using this class which sub classes SSD1306.
+2) We then create an i2c object which binds SCL to Pin X9, and SDA onto Pin X10. This attaches the protocol to the Pin's that we have physically attached the OLED to.
+3) We create our OLED Object and tell it the horizontal, vertical size, the i2c bus object, and the address the OLED has. In our case, the OLED has address 60 in decimal - hence 3C in hex.
+4) We can check that the OLED device is responding to that address by scanning the I2C bus. It responds as **60** which is correct
+
 
 
 
