@@ -295,6 +295,7 @@ To print multiple lines you need to position each line approx 10 pixels down fro
 ```
 ![oled with text](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/oled.jpg)
 
+<img src="https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/oled.jpg" alt="OLED with text displayed" width="500">
 
 
 
