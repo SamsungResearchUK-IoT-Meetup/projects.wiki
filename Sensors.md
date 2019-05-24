@@ -262,13 +262,40 @@ Assuming you have copied the file onto your flash drive on the microcontroller y
 >>> from ssd1306 import SSD1306_I2C
 >>> i2c = I2C(scl=Pin('X9'), sda=machine.Pin('X10'))       # 2) Create i2c object
 >>> oled = SSD1306_I2C(128, 64, i2c, 0x3c)                 # 3) Create OLED object
->>> i2c.scan()
+>>> i2c.scan()                                             # 4) Check the device is on the bus
 [60]
 ```
 1) We first **import** the classes **Pin**, **I2C**, and **SSD1306_I2C**. Note that we are using the I2C OLED, so we are using this class which sub classes SSD1306.
 2) We then create an i2c object which binds SCL to Pin X9, and SDA onto Pin X10. This attaches the protocol to the Pin's that we have physically attached the OLED to.
 3) We create our OLED Object and tell it the horizontal, vertical size, the i2c bus object, and the address the OLED has. In our case, the OLED has address 60 in decimal - hence 3C in hex.
 4) We can check that the OLED device is responding to that address by scanning the I2C bus. It responds as **60** which is correct
+
+#### Printing To The OLED ####
+To print to the OLED it's a 3 step process. 
+1) Clear the screen buffer of any images and text
+2) Place your text onto the screen. At this point it will not show anything.
+3) Telling the screen to show the text.
+It's done this way due to the delay in sending the information to the screen over the bus. Better do this first for the screen to place into it's frame buffer. Then send the command to make that frame buffer active.
+
+```python
+>>> oled.fill(0)                      # 1) clear the screen buffer
+>>> oled.text("Hello World", 0, 0)    # 2) Place the text into the screen buffer at 'x' & 'y' co-ordinate 0
+>>> oled.show()                       # 3) Tell the OLED to display this screen buffer
+```
+
+#### Printing Multiple Lines ####
+To print multiple lines you need to position each line approx 10 pixels down from the previous. In this case the top of the screen is '0' and as you move down 'y' increases in size. Hence printing 3 lines to the screen looks like this:
+
+```python
+>>> oled.fill(0)
+>>> oled.text("Hello World", 0, 0)
+>>> oled.text("Hello World 2", 0, 10)
+>>> oled.text("Hello World 3", 0, 20)
+>>> oled.show()
+```
+![oled with text](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/oled.png)
+
+
 
 
 
