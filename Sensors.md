@@ -293,9 +293,11 @@ To print multiple lines you need to position each line approx 10 pixels down fro
 >>> oled.text("Hello World 3", 0, 20)
 >>> oled.show()
 ```
-![oled with text](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/oled.jpg)
 
-<img src="https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/oled.jpg" alt="OLED with text displayed" width="500">
+<img src="https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/oled.jpg" alt="OLED with text displayed" width="400">
+
+#### Inverting The Display ####
+
 
 
 
