@@ -224,7 +224,7 @@ The image above is slightly different to the lab version in that Ground (GND) an
 * Pin 3 (SCL) to X9 (Pin 48 on WBUS-DIP68). You can see Pins used on the microcontroller for I2C [here](https://pybd.io/hw/pybd_sfxw.html).
 * Pin 3 (SDC) to X10 (Pin 50 on WBUS-DIP68). You can see Pins used on the microcontroller for I2C [here](https://pybd.io/hw/pybd_sfxw.html).
 
-The OLED Display uses the I2C bus on the microcontroller. To find out what possible Pin's can be used for the I2C bus you can [check here](https://store.micropython.org/media/products/PYBD_SF2_W4F2_ds2.jpg). Possible Pin's are X9, X10 and Y9 and Y10 for SCL (clock) and SDA (data) lines respectively. i.e. there are 2 I2C bus controllers that are exposed on the board.
+The OLED Display uses the I2C bus on the microcontroller. To find out what possible Pin's can be used for the I2C bus you can [check here](https://store.micropython.org/media/products/PYBD_SF2_W4F2_ds2.jpg). Possible Pin's are X9, X10 and Y9, Y10 for SCL (clock) and SDA (data) lines respectively. i.e. there are 2 I2C bus controllers that are exposed on the board.
 
  
 
