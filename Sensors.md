@@ -297,8 +297,45 @@ To print multiple lines you need to position each line approx 10 pixels down fro
 <img src="https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/oled.jpg" alt="OLED with text displayed" width="400">
 
 #### Inverting The Display ####
+To invert the display simply pass 'True' to the invert function. Or 'False' if it's already inverted.
 
+```python
+>>> oled.invert(True)
+```
 
+### Running Test Script ###
+There is a test script which will print text to the screen then delete and show through various positions. To run the script first copy to the microcontroller and run.
+
+```python
+/> rshell
+/> cp test_oled.py /flash
+/> repl
+>>>> import test_oled
+*** Starting test to OLED display ****
+Printing: "Hello World"
+Printing: "Hello World" on 2nd Line
+Printing: "Hello World" on 3nd Line
+Printing: "Hello World" on 4th Line
+Printing: "Hello World" on 5th Line
+Printing: "Hello World" on 6th Line
+Printing: "Hello World" on 7th Line
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Printing: "Hello World" moving right
+Now inverting Display
+```
 
 
 
