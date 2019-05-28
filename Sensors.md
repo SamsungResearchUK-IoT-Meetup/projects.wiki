@@ -201,6 +201,17 @@ The MicrowaveRadar object can be stopped. In other words it will no longer repor
 >>>
 ```
 
+#### Finding Info
+The MicrowaveRadar object has a name attribute which can be queried. It provides the description of the currently instantiated object and can be used like this:
+
+```python
+>>> 
+>>> mr1.name
+'Microwave Radar Object for RCWL-0516 Sensor'
+>>>
+```
+
+
 ## OLED Display
 
 The OLED Display driver documentation can be found [here](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf). The OLED Display driver is a monochrome 128x64 Dot Matrix display. The version used in the lab is controlled over an I2C protocol Pin. Fortunately there is already a driver written for this display which is [here](https://github.com/micropython/micropython/blob/master/drivers/display/ssd1306.py). This driver file is copied locally to our project directory and used to control the display.
