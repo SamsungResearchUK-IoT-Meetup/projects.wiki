@@ -9,5 +9,7 @@ First we will create a private virtual environment so that our build process whi
 
 To create your virtual environment do:
 ```bash
-/> mkvirtualenv --python=/usr/bin/python3 microPytho
+/> mkvirtualenv --python=/usr/bin/python3 microPython
 ```
+The mkvirtualenv command creates an area within your file system for your project files and updates environment variables to point to a local installation of a new python environment. The command **--python=/usr/bin/python3** tells virtualenv to use Python3 files. The **microPython**keyword is the name of the virtual environment.
+
