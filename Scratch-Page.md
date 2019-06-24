@@ -36,7 +36,7 @@ Now create a project directory to hold micropython files
 **Note** To deactivate your virtual environment you can type **deactivate** And to work on your virtual environment if you have deactivated it you type: **/> workon microPython**. This assumes that you created your virtual environment with the name 'micropython'.
 
 
-##Debian, Ubuntu, Mint, and variants
+## Debian, Ubuntu, Mint, and variants
 
 The following packages will need to be installed before you can compile and run MicroPython:
 * build-essential
@@ -56,5 +56,18 @@ Then, clone the repository to your local machine:
 ```bash
 /> git clone --recurse-submodules https://github.com/micropython/micropython.git
 ```
-
 Change directory to the Unix build directory:
+
+
+## Creating A Build
+To create a build for the source code and make the executable:
+
+```bash
+/>  make axtls
+/>  make
+```
+
+At that point, you will have a functioning micropython executable, which may be launched with the command:
+```bash
+/>  ./micropython
+```
