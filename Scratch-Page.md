@@ -20,3 +20,18 @@ Installing setuptools, pkg_resources, pip, wheel...done.
 ```
 The mkvirtualenv command creates an area within your file system for your project files and updates environment variables to point to a local installation of a new python environment. The command **--python=/usr/bin/python3** tells virtualenv to use Python3 files. The **microPython**keyword is the name of the virtual environment.
 
+### Setup Project Directory
+Now you will be in your virtual environment. You know this from the output of your bash shell. It should show in brackets the name of the active virtual environment like this:
+
+```bash
+(microPython) nherriot@Zenbook-UX32A ~/virtalenv/microPython
+```
+Now create a project directory to hold micropython files
+
+```bash
+/> mkdir project
+/> cd project
+```
+
+**Note** To deactivate your virtual environment you can type **deactivate** And to work on your virtual environment if you have deactivated it you type: **/> workon microPython**. This assumes that you created your virtual environment with the name 'micropython'.
+
