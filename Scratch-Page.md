@@ -58,6 +58,9 @@ Then, clone the repository to your local machine:
 ```
 Change directory to the Unix build directory:
 
+```bash
+cd ./micropython/ports/unix
+```
 
 ## Creating A Build
 To create a build for the source code and make the executable:
