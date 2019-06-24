@@ -35,3 +35,26 @@ Now create a project directory to hold micropython files
 
 **Note** To deactivate your virtual environment you can type **deactivate** And to work on your virtual environment if you have deactivated it you type: **/> workon microPython**. This assumes that you created your virtual environment with the name 'micropython'.
 
+
+##Debian, Ubuntu, Mint, and variants
+
+The following packages will need to be installed before you can compile and run MicroPython:
+* build-essential
+* libreadline-dev
+* libffi-dev
+* git
+* pkg-config (required at least in ubuntu 14.04)
+
+To install these packages, use the following command:
+
+```bash
+/> sudo apt-get install build-essential libreadline-dev libffi-dev git pkg-config
+```
+
+Then, clone the repository to your local machine:
+
+```bash
+/> git clone --recurse-submodules https://github.com/micropython/micropython.git
+```
+
+Change directory to the Unix build directory:
