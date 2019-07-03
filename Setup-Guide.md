@@ -19,6 +19,8 @@ $/> groups
 
 ```
 
+Now continue with the startup guide to get your hello world app running. (See link above)
+
 Once you have plugged in your board and got your hello world application running you may get frustrated in continually copying a file over, pressing the restart button on the board and attaching your [repl](https://pythonprogramminglanguage.com/repl/). It takes time! Even though this process is a huge step advantage over most other environments there is a way to do this in a more slick way.
 
 ### RSHELL Environment
