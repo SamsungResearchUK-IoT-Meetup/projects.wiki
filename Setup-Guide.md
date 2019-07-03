@@ -4,7 +4,7 @@ The setup guide is written to help you get up and running with. The Wiki will po
 
 ## Micropython Setup Guide
 
-There are many guides on getting started for Micropython. Unfortunately google dominates the listings with the ESP and Micropython. The place to get started with pyboard D, or the default pyboard [is here](https://docs.micropython.org/en/latest/pyboard/tutorial/script.html). The guide tells you just about everything. However, to save a bit of pain I'm going to mention about adding your self to a 'group' permissions on Linux. In a nut shell, you will be accessing the device via USB. Using the ttyACM0 or ttyUSB0 device to save python files to your microcontroller or run commands. This means that you need to give the user you are logged in as permissions to be part of the **dialout** group since tty devices were originally used as modems.
+There are many guides on getting started for Micropython. Unfortunately google dominates the listings with the ESP and Micropython. The place to get started with pyboard D, or the default pyboard [is here](https://docs.micropython.org/en/latest/pyboard/tutorial/script.html). The guide tells you just about everything. However, to save a bit of pain I'm going to mention about adding your self to a 'group' permissions on Linux. In a nut shell, you will be accessing the device via USB. Using the ttyACM0 or ttyUSB0 device to save python files to your microcontroller or run commands. This means that you need to give the user you are logged in as - permissions to be part of the **dialout** group since tty devices were originally used as modems.
 To do this run:
 ```bash
 $/> sudo usermod -a -G dialout $USER
