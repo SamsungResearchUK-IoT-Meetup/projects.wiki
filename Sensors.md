@@ -5,99 +5,83 @@ This section describes the sensors being used within the system. Each sensor wil
 
 ## Tempearture and Humidity Sensor (HDC2080)
 
-The HDC 2080 sensor documentation can be found [here](https://pybd.io/hw/tile_sensa.html). There is no PIN configuration since this device is connected via I2C
+The HDC 2080 sensor documentation can be found [here](https://pybd.io/hw/tile_sensa.html). There is no PIN configuration since this device is connected via [I2C bus](https://i2c.info/) a 2 wire bus protocol.
+The driver for the HDC 2080 is adapted from the micropython code, it includes some helper functions, hardening and statistics.
 
 ![hdc 2080 tile](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/assets/TILE_SENSA_ds1.jpg)
 
-
-### Repeatable (H) Mode
-In Repeatable(H) mode the output pin Dout will go high (3.3V) when a person is detected within range and goes low after a particular time (time is set by “Off time control” potentiometer). In this mode the output pin will go high irrespective of whether the person is still present inside the range or has left the area. The sensitivity can be set using the “sensitivity control” potentiometer
-
-### Non Repeatable (L) Mode
-In “I” mode the output pin Dout will go high (3.3V) when  a person is detected within range and will stay high as long as he/she stays within the limit of the Sensors range. Once the person has left the area the pin will go low after the particular time which can be set using the potentiometer. The sensitivity can be set using the “sensitivity control” potentiometer
-
-### PIR Setup
-The PIR sensor is defaulted to 'Repeatable' mode. Meaning it will go 'high' when it detects movement and keeps it high for a wait period. To setup the sensor we reduce the wait period to it's minimum amount - 4 seconds - by turning the time delay adjust pot to the minimum amount. This gives a good signal pulse to be captured by the PIR driver and processed. 
+### HDC Setup
+The HDC sensor contains a temperature sensor and a humidity sensor combined. It has address number 64 on the bus.
+The sensor is mounted via the tile header onto something like the [DIP 28](https://pybd.io/hw/wbus_dip28.html) or the [DIP 68](https://pybd.io/hw/wbus_dip68.html) i.e. it's modular and pluggable.
 
 ### Testing The Driver
-The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/test-programs/pir-sensor/sr_501_sensor.py). The sr_501_sensor.py file is really a wrapper over the micropython interrupt handlers. It allows you to create an object to manage your connection, get basic information from your PIR sensor and provide the object a callback function to be called when signals are detected from the PIR sensor.
+The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/test-programs/tiles/hdc2080_sensor.py). The hdc2080_sensor.py file is really an enhancement to the basic micropython example code adding a few helper methods, some hardening and a few statistics. It allows you to create an object to get basic information from your Humidity and Temperature sensor. It provides methods for temperature, humidity, testing the sensor is ready and holding the max and min temperature values of values that are fetched from the board.
 
-#### Start PIR Sensor
-A basic example with a sensor having pin 2 connected to X1 on the micropython board, pin 1 to VCC and pin 3 to ground (GND). You can easily create a PIR object and test with the following code:
+#### Creating HDC2080 Sensor
+Once you have copied the file onto the board, you can create a HDC object:
 
 ```python
 /> rshell
 /> repl
->>> import pyb
->>> import time
->>> import sr_501_sensor
->>> from sr_501_sensor import PIR
->>> p1 = PIR(pir_pin_id='X1')        # Creates a PIR object
->>> p1.start()                       # Starts the PIR sensor to detect objects.
-(True, None)
->>> PIR callback called with line number:  0
-*** Test callback function ***
-    Line value is:    0 
-    Program Time is:  611147966
-PIR callback called with line number:  0
+>>> import machine
+>>> from hdc2080_sensor import HDC_Sensor
+>>> i2c = machine.ID2C('X')
+>>> tempHumidity = HDC_Sensor(i2c)
 ```
 #### Getting Statistics
-To get statistics from the PIR sensor you can call the methods **pir_stats()** and **pir_total()** like this:
+To get statistics from the temperature and humidity sensor use methods **max_temperature()** and **min_temperature()** like this:
 
 ```python
->>> p1.pir_stats()
-{'Last Event': 611150071, 'Trigger Events': 16, 'Start Time': 611145275}
->>>  
->>> p1.pir_total()
-16
->>>
-```
-The **pir_total** method returns the total number of times the sensor has detected objects since the controller has been started. 
-
-The **pir_stats** method returns three things:
-1) the last time it detected an object, 
-2) the start time of the PIR object **i.e. since the object was instantiated**; and 
-3) how many times it has detected objects.
-
-#### Detecting Current Activity
-The PIR sensor has two methods to find out it's current state. There are two states to worry about here, the first tells you if the PIR sensor has been activated to detect objects and is called **is_active**.
-
-The second method tells you if it is currently detecting something and is called **is_currently_active**. Things to note, **is_currently_active** is really useful as a debug tool. It allows you to find out if the pin is 'high' when issued. Examples of using the methods can be used like this:
-
-```python
->>> p1.is_active()
-True
->>> 
->>> p1.is_currently_active()
+>>> tempHumidity.max_temperature()
 0
->>> p1.is_currently_active()
-1
->>>
+>>> tempHumidity.min_temperature()
+0
 ```
 
-#### PIR Object Attributes
-The PIR public Object Attributes can tell you the start time **start_time** of the PIR object, and the current PIR pin **pir_pin**. Examples of using the methods can be used like this:
+#### Detecting Current Temperature
+The temperature and humidity sensor has two methods for detecting current temperature and humidity which are:
+* temperature()
+* humidity()
+The respond with the temperature in degrees centigrade and humidity in percentage concentration of water vapour present in the air.
+Examples are:
+
 ```python
->>> p1.start_time
+>>> tempHumidity.temperature()
+23.456
+>>> tempHumidity.humidity()
+41.431
+```
+
+#### HDC2080 Object Attributes
+The HDC2080 public Object Attributes can tell you the start time **start_time** of the HDC2080 object and used like this:
+```python
+>>> tempHumidity.start_time
 611145275
->>> p1.pir_pin
-'X1'
->>>
 ```
 
-#### Stopping the PIR
-The PIR object can be stopped. In other words it will no longer report when objects are being detected via the interrupt handler using the **stop()** method. This can be run simple like:
+#### Checking HDC2080 Is Ready
+The HDC2080 can be send a message to see if it's ready. Like a 'ping' in network terminanology. In other words it will return a 'True' response on the I2C bus if it's ready to recieve commands. To do this:
+
 ```python
->>> p1.stop()
-(True, 'OK')
+>>> tempHumidity.is_ready()
+True
+```
+### Errors From HDC2080
+If the HDC2080 is not responding to messages, there is an electrical fault between the microcontroller and the tile sensor, or the firmware is not configured to use the I2C bus you will see an error generated on the repl like this:
+
+```python
+>>> tempHumidity.is_ready()
+The I2C bus is not responding to the I2C device address of: 64
+Error value: [Errno 19] ENODEV
+False
 >>>
+>>> tempHumidity.temperature()
+The I2C bus is not responding to the I2C device address of: 64
+Error value: [Errno 19] ENODEV
+0
 ```
 
-
-
----------------------------------------------------------------------------------------------------------------
-
-
+Notice that the sensor object is still handling API calls. In this case the temperature sensor reading responds with '0'. This is not the actual temperature or the temperature value on the tile. It's a default software value that is returned by the HDC Sensor object.
 
 ## PIR Sensor
 
